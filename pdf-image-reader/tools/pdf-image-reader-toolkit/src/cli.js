@@ -22,12 +22,13 @@ async function main() {
   const inputPath = resolveInputPath(options.input);
   try {
     await access(inputPath);
-    const text = await readDocument(inputPath, options);
+    const result = await readDocument(inputPath, options);
+    const output = typeof result === 'string' ? result : JSON.stringify(result, null, 2);
     if (options.output) {
-      await writeFile(resolveInputPath(options.output), `${text}\n`, 'utf8');
-      console.log(`Extracted text written to ${resolveInputPath(options.output)}`);
+      await writeFile(resolveInputPath(options.output), `${output}\n`, 'utf8');
+      console.log(`Extracted ${options.mode === 'jobs' ? 'job data' : 'text'} written to ${resolveInputPath(options.output)}`);
     } else {
-      console.log(text);
+      console.log(output);
     }
   } catch (error) {
     console.error(`Error: ${error.message}`);
