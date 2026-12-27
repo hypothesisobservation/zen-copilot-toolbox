@@ -1,0 +1,29 @@
+
+---
+
+### 2. `package.json` (Image 3)
+
+```json
+{
+  "name": "pdf-image-reader-toolkit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline PDF and image text extraction for local files.",
+  "bin": {
+    "pdf-image-reader": "./src/cli.js"
+  },
+  "scripts": {
+    "read": "node ./src/cli.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.0",
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0"
+  }
+}
