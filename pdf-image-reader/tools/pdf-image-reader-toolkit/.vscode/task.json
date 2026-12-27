@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "documentPath",
+      "type": "promptString",
+      "description": "PDF or image path"
+    },
+    {
+      "id": "readerMode",
+      "type": "pickString",
+      "description": "PDF reading mode",
+      "options": [
+        "auto",
+        "text",
+        "ocr"
+      ],
+      "default": "auto"
+    },
+    {
+      "id": "ocrLanguage",
+      "type": "pickString",
+      "description": "OCR language",
+      "options": [
+        "eng+chi_sim",
+        "eng",
+        "chi_sim"
+      ],
+      "default": "eng+chi_sim"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "Read PDF or image",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/src/cli.js",
+        "--input",
+        "${input:documentPath}",
+        "--mode",
+        "${input:readerMode}",
+        "--lang",
+        "${input:ocrLanguage}"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
